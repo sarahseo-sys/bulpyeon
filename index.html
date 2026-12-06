@@ -9,6 +9,10 @@
 <link rel="canonical" href="https://bulpyeon-eight.vercel.app/">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAADaElEQVR42sWWv48bRRTHP+/NrO07ry93jrG4uIoEouMPoKBC6RCChhMtgo4GGioKJBCiCB0NoqBBSYFQREFBgygoaBAdSFSRToTDOS6cHf+ceRTr9a3PXtuJhHjN7ux+533nvfd9MyPXWjcAQGBk9tAMUNhT5VHsnxgjALsiVRHLv/vsodA3e75aO6qnYCfT8PH5gwiyhWsDhQ+uHLS9A7nV7/0wGtZFYpEgW/4zSXLU2MOsO5ncPH8QQCCClbgWUDBw8Fo9bSUJIj+PR98NB6nIQgRzjhAjZt0Q7seYRdBQdas4BAKcxZhF0A3hwDlERmbFuP2lOZmvpnNvpI2M4Nvh4CxGv8ghMIV91aPdekbQdE5BlrLq55Fq/i+atVVvNlsZ4pd7x90QqnlO5zUbml1T/SSHEWMwcyJzb1luvcDYbAx9s7HZvG6ZKAz6ZgOzrBhFgoFZ32wao+RfMhub9c1qZkBFxAfoOL+vehZjx/lirjKCp30iSE1YioCnvHdLOek4/2xSyRzei0F2my983my9mjZCjL5ciGUqWmlTcKq3e+evn3Z9UXA8oqMy08IU3bjMxzBbJPtvzZf+cflLWOtgE6yEIEIvT+Oulca5BcyvKOhEeCLwdm/WLV+k/OVI7HIrbwNbHUGE1HhxgIMAX9X5k8eG/S9FVugJ3+zMYu/J6mVsB/MrNOyN+8qHB7MvtYA3DERm/WNgVgrbSkViJIP8PZk15nhKDADqSFwpbDOBGZWE64ez4XGX8RQzDpukOwC9ASdniCzBJohsIlBhMOb6IV+/jwhmvPwevx8zHPPWK7z0HMCdH3nnU2oVOk8uwH67y06VaNt1cnarKK5I86GuhW27VcQ4W1pR+NkwroVdqmZ2HhyljRCjK9ag07pcg/b+Ug38ImxWgwBO9VbxPFgkFRtP4q93ZzmoJiKCCH+cXlLRCtiWKRIVV9/JkxBm6q54xF/0QRlsPYGBiJyE8NHfpxEU3t3bbztnZmIXfbQOtkwQIeT7eQAHpyF81jvPZr5Zb1x1LhR2/o2wwIUUvEEq4lTd/PwQaTl3VTVDt5xzqm5RJ+thDlBNRQx8VeT70fAhRLNs11LhZBqm+c3py36v7V1cPE7WwyKoyE+jYVVEOq0bxSvXvKXm1/f5vXzlfroGVhGpi/wLJd7Ccp2Jk6IAAAAASUVORK5CYII=">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="재주문 노트">
 
 <!-- 공유 미리보기 (카카오톡·링크드인 등) -->
 <meta property="og:type" content="website">
@@ -164,6 +168,20 @@
   .pm .pn{font-family:var(--px); font-size:13.5px; font-weight:700; word-break:break-word}
   .pm .pc{font-size:14px; color:#E6E3FF; margin-top:1px; white-space:pre-wrap; word-break:break-word}
   .pm .pc.none{color:var(--muted)}
+  .trust{font-size:13px; margin-top:6px; color:var(--muted)}
+  .trust b{color:var(--yellow); font-weight:700}
+  .trust.low b{color:var(--red)}
+  .pubv{margin-top:12px}
+  .pubv .pst{margin-top:8px; box-shadow:none; border-width:2px}
+  .pact{display:flex; justify-content:flex-end; gap:8px; margin-top:6px}
+  .pact button{font-family:var(--px); font-size:11.5px; background:none; border:2px solid var(--muted); color:var(--muted); padding:3px 8px; cursor:pointer}
+  .pact button:hover{border-color:var(--red); color:var(--red)}
+  .tools .share{border-color:var(--cyan); color:var(--cyan)}
+  .quick{border:3px dashed var(--yellow); padding:12px; margin-bottom:16px}
+  .quick .qk-faces{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:8px}
+  .quick .qk-faces button{background:#000; border:2px solid #5a52a8; color:#fff; padding:6px 0; cursor:pointer; font-size:22px; line-height:1.1}
+  .quick .qk-faces button small{display:block; font-family:var(--px); font-size:10.5px; color:var(--muted); margin-top:2px}
+  .quick .qk-faces button:hover, .quick .qk-faces button:focus-visible{border-color:var(--yellow)}
   .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,30px); opacity:0; pointer-events:none; background:#000; border:3px solid var(--yellow); color:#fff;
     padding:10px 16px; font-family:var(--px); font-size:13px; max-width:calc(100% - 32px); text-align:center; transition:all .2s; z-index:10}
   .toast.show{opacity:1; transform:translate(-50%,0)}
@@ -179,15 +197,6 @@
   @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
   @media (max-width:360px){h1{font-size:20px}.mon{width:72px;height:72px;font-size:48px}.nm{font-size:18px}}
 
-  /* contact */
-  #contactForm textarea{display:block;width:100%;min-height:120px;resize:vertical;font-family:var(--tx);font-size:16px;background:#000;color:#fff;border:2px solid #5A52A8;border-radius:0;padding:11px 12px;box-sizing:border-box;outline:none}
-  #contactForm textarea:focus{border-color:var(--cyan)}
-  #contactForm textarea::placeholder{color:var(--muted)}
-  #contact-status{min-height:20px}
-  #contact-status.ok{color:var(--c1)}
-  #contact-status.err{color:var(--red)}
-  #contactForm .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-  #contactForm .save:disabled{opacity:.6;cursor:default}
 
   /* 날씨 아이콘 + 팝오버 */
   .top-head{position:relative}
@@ -278,6 +287,12 @@
 
   <section id="write">
     <h2 id="write-h">✍️ 전투 기록 남기기</h2>
+    <div class="quick" id="quick">
+      <label class="lbl first" for="qk-name">⚡ 빠른 기록 <span class="tag-s">가게 이름 + 점수 하나</span></label>
+      <input id="qk-name" type="text" placeholder="예) 삼촌치킨" list="dl-stores" autocomplete="off">
+      <div class="qk-faces" id="qk-faces" role="group" aria-label="가게 전체 맛 점수"></div>
+      <p class="note" style="margin:8px 0 0">‘가게 전체’ 평가 한 줄로 오늘 날짜에 저장돼요. 메뉴별로 남기려면 아래 칸을 쓰세요.</p>
+    </div>
     <form id="form" autocomplete="off">
       <div class="editbar"><span id="edit-title">✏️ 수정 중</span><button type="button" id="edit-cancel">취소</button></div>
 
@@ -310,6 +325,7 @@
     <h2>👥 파티 (지인과 공유)</h2>
     <div id="party-off">
       <p class="note" style="margin:0 0 4px">같은 방 비밀번호를 쓰는 지인끼리 기록을 함께 봐요. 비밀번호를 다르게 치면 다른 방이 만들어지니 똑같이 입력해 주세요.</p>
+      <p class="note" style="margin:0 0 4px; color:var(--yellow)">⚠️ 같은 방 사람은 서로의 기록을 고치거나 지울 수 있고, 닉네임은 본인 확인이 아니에요. 믿는 사람끼리만 쓰세요.</p>
       <p class="note" id="p-invite-note" style="margin:0 0 4px" hidden>🎉 초대 링크로 들어왔어요. 닉네임만 정하면 바로 접속돼요.</p>
       <div id="p-room-box">
         <label class="lbl" for="p-room">방 비밀번호 (8자 이상)</label>
@@ -321,6 +337,7 @@
     </div>
     <div id="party-on" hidden>
       <p class="note" id="p-status" style="margin:0 0 10px"></p>
+      <p class="note" style="margin:-6px 0 10px">같은 방 사람은 서로의 기록을 고칠 수 있어요. 믿는 사람끼리만 초대하세요.</p>
       <button type="button" class="save" id="p-invite" style="margin:0 0 10px; font-size:14px; padding:10px">🔗 초대 링크 보내기</button>
       <div class="io">
         <button type="button" id="p-sync">🔄 새로고침</button>
@@ -356,27 +373,9 @@
     </details>
   </section>
 
-  <section id="contact">
-    <details class="fold" id="contact-fold" style="margin-top:0">
-    <summary>✉️ 문의하기</summary>
-    <div class="body" style="padding-top:6px">
-    <form id="contactForm" autocomplete="off" novalidate>
-      <label class="lbl first" for="c-name">이름</label>
-      <input id="c-name" name="name" type="text" maxlength="100" placeholder="이름 또는 닉네임">
-
-      <label class="lbl" for="c-email">이메일</label>
-      <input id="c-email" name="email" type="text" inputmode="email" maxlength="200" placeholder="답변 받을 이메일">
-
-      <label class="lbl" for="c-message">문의 내용</label>
-      <textarea id="c-message" name="message" maxlength="2000" placeholder="궁금한 점이나 제안을 남겨주세요"></textarea>
-
-      <div class="hp" aria-hidden="true"><label for="c-website">웹사이트</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-
-      <button class="save" type="submit" id="contact-send">✉️ 문의 보내기</button>
-      <p class="note" id="contact-status" role="status" aria-live="polite">보낸 문의는 서버에 저장돼요. 비밀번호 같은 개인정보는 적지 마세요.</p>
-    </form>
-    </div>
-    </details>
+  <section id="install-box" hidden>
+    <button type="button" class="save" id="install-btn" hidden>📲 홈 화면에 앱처럼 추가</button>
+    <p class="note" id="install-note" hidden>📲 아이폰: Safari 아래쪽 <b>공유 버튼</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</p>
   </section>
 
   <footer>“예시” 표시가 붙은 가게는 화면 구경용 예시 값이에요. 사진 첨부는 나중에 연결돼요.</footer>
@@ -412,6 +411,13 @@
   function el(tag, cls, text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e;}
   function pad(n){return (n<10?'0':'')+n;}
   function norm(s){ return String(s||'').toLowerCase().replace(/\s+/g,''); }
+  /* 공개할 수 없는 글: 링크·전화번호·욕설 (Supabase 트리거와 같은 규칙) */
+  function badText(t){
+    t = String(t||'');
+    if(/(https?:\/\/|www\.|[0-9]{2,3}[ .-]?[0-9]{3,4}[ .-]?[0-9]{4})/i.test(t)) return true;
+    var n = t.toLowerCase().replace(/[^가-힣ㄱ-ㅎa-z]/g,'');
+    return /(시발|씨발|씨빨|시바|ㅅㅂ|ㅆㅂ|병신|븅신|ㅂㅅ|새끼|ㅅㄲ|좆|존나|졸라|ㅈㄴ|지랄|ㅈㄹ|닥쳐|꺼져|엿먹|fuck|shit|bitch)/.test(n);
+  }
   function risk(avg){ return Math.min(5, Math.max(1, 6 - Math.floor(avg + 1e-9))); }
 
   /* 날짜 */
@@ -539,7 +545,7 @@
     var bt = el('div','bt');
     bt.appendChild(el('div','mon',lv.face));
     var info = el('div');
-    var nm = el('p','nm',s.name+' '); if(s.sample) nm.appendChild(el('span','tag-s','예시')); else if(s.shared) nm.appendChild(el('span','tag-s','지인 기록')); else if(s.public) nm.appendChild(el('span','tag-s','🌐 공개 중'));
+    var nm = el('p','nm',s.name+' '); if(s.sample) nm.appendChild(el('span','tag-s','예시')); else if(s.pubOnly) nm.appendChild(el('span','tag-s','🌐 공개 기록')); else if(s.shared) nm.appendChild(el('span','tag-s','지인 기록')); else if(s.public) nm.appendChild(el('span','tag-s','🌐 공개 중'));
     info.appendChild(nm);
     info.appendChild(el('div','lv','위험도 LV.'+rk+' · '+lv.lv));
     bt.appendChild(info); box.appendChild(bt);
@@ -548,6 +554,16 @@
     box.appendChild(hl);
     var hp = el('div','hp'); var bar = el('i'); bar.style.width = Math.max(4, s.taste/5*100)+'%'; hp.appendChild(bar); box.appendChild(hp);
 
+    /* 기록이 적으면 '참고용'이라고 알려줘요 */
+    var nEval = s.menus.length, visits = s.pubOnly ? s.pubRows.length : s.dates.length;
+    var tr = el('div', 'trust'+(nEval<=2 ? ' low' : ''));
+    tr.appendChild(document.createTextNode('📏 메뉴 평가 '+nEval+'개 · '+(s.pubOnly ? '공개 기록 ' : '방문 ')+visits+(s.pubOnly ? '건' : '회')+' → '));
+    tr.appendChild(el('b', null, nEval<=2 ? '아직 참고용이에요' : (nEval<=5 ? '어느 정도 믿을 만해요' : '믿을 만해요')));
+    box.appendChild(tr);
+
+    if(s.pubOnly){
+      box.appendChild(el('div','meta','🌐 다른 사람이 공개한 기록이에요 (먹은 날·작성자는 비공개)'));
+    } else {
     var meta = '🕒 마지막 전투 '+agoText(s.agos[0])+' ('+fmtDate(s.dates[0])+')';
     if(s.who) meta += ' · 👥 '+s.who;
     box.appendChild(el('div','meta',meta));
@@ -568,6 +584,18 @@
       s.dates.slice(1).forEach(function(d,i){ body.appendChild(el('div','pi',agoText(s.agos[i+1])+' ('+fmtDate(d)+')')); });
     }
     dm.appendChild(body); box.appendChild(dm);
+    }
+
+    /* 다른 사람이 공개한 같은 가게 기록 */
+    var pg = PUBG[norm(s.name)];
+    if(!s.sample && pg && pg.rows.length){
+      var pd = el('details','fold pubv'); if(s.pubOnly) pd.open = true;
+      var pavg = pg.rows.reduce(function(a,r){ return a + r.avg; },0)/pg.rows.length;
+      pd.appendChild(el('summary',null,'🌐 공개 기록 '+pg.rows.length+'건 · 평균 '+pavg.toFixed(1)+'점 '+(s.pubOnly ? '' : '보기')));
+      var pb = el('div','body');
+      pg.rows.forEach(function(r){ pb.appendChild(pubCard(r, false)); });
+      pd.appendChild(pb); box.appendChild(pd);
+    }
 
     if(s.sample){
       var ft = '👥 지인 기록: ';
@@ -576,7 +604,7 @@
       var fr = el('div','friends',ft); fr.appendChild(el('span','tag','예시 값')); box.appendChild(fr);
     }
 
-    if(!s.sample && party){
+    if(!s.sample && !s.pubOnly && party){
       var fl = el('div','friends');
       if(s.shared) fl.textContent = '👥 내 기록은 없어요 · '+s.sharedBy.join(', ')+'님의 기록이에요';
       else if(s.friends.length) fl.textContent = '👥 지인 기록: '+s.friends.map(function(f){ return f.n+' '+TASTE[Math.round(f.t)][0]+' '+f.t.toFixed(1)+'점'; }).join(' · ');
@@ -596,8 +624,13 @@
     b2.addEventListener('click',function(){ cancelEdit(); goWrite(s.name); showToast('📝 먹고 나서 여기에 기록해 주세요'); });
     cmd.appendChild(b1); cmd.appendChild(b2); box.appendChild(cmd);
 
-    if(!s.sample && !s.shared){
+    if(!s.sample){
       var tools = el('div','tools');
+      var sh = el('button','share','📤 결과 공유'); sh.type='button';
+      sh.addEventListener('click', function(){ shareVerdict(s); });
+      tools.appendChild(sh); box.appendChild(tools);
+    }
+    if(!s.sample && !s.shared && !s.pubOnly){
       var eb = el('button',null,'✏️ 수정'); eb.type='button';
       eb.addEventListener('click',function(){ startEdit(s.name); });
       var del = el('button','del','🗑️ 삭제'); del.type='button';
@@ -610,7 +643,7 @@
         refresh(); current=null; showCurrent();
         showToast('삭제했어요', gone ? {label:'↩️ 되돌리기', ms:8000, fn:function(){ restoreFromTrash(gone.name); }} : null);
       });
-      tools.appendChild(eb); tools.appendChild(del); box.appendChild(tools);
+      tools.appendChild(eb); tools.appendChild(del);
     }
     renderList();
   }
@@ -670,7 +703,9 @@
     var q = $('q').value.trim();
     if(!q){ showCurrent(); return; }
     var m = matches();
-    if(m.length) renderVerdict(m[0]); else { renderEmpty(q); renderList(); }
+    if(m.length){ renderVerdict(m[0]); return; }
+    var pv = pubMatch(q);
+    if(pv) renderVerdict(pv); else { renderEmpty(q); renderList(); }
   }
   $('q').addEventListener('input', onSearch);
   $('risky').addEventListener('click',function(){ onlyBoss=!onlyBoss; this.setAttribute('aria-pressed', onlyBoss?'true':'false'); renderList(); });
@@ -680,7 +715,7 @@
   });
 
   function refresh(){
-    buildAll();
+    buildAll(); buildPub();
     var dl = $('dl-stores'); dl.innerHTML='';
     ALL.forEach(function(s){ var o=el('option'); o.value=s.name; dl.appendChild(o); });
     $('risky').textContent = '👾 보스만 보기 ('+ALL.filter(function(s){return risk(s.taste)>=4;}).length+')';
@@ -699,7 +734,7 @@
     cb.disabled = !party; $('pub-row').classList.toggle('off', !party);
     if(!party) cb.checked = false;
     $('pub-note').textContent = party
-      ? '공개로 저장하면 가게·메뉴 이름, 맛 점수, 메뉴평만 누구나 볼 수 있어요. 먹은 날, 같이 먹은 사람, 닉네임은 안 보여요. 끄고 다시 저장하면 공개가 풀려요.'
+      ? '공개로 저장하면 가게·메뉴 이름, 맛 점수, 메뉴평만 누구나 볼 수 있어요. 먹은 날, 같이 먹은 사람, 닉네임은 안 보여요. 끄고 다시 저장하면 공개가 풀려요. 욕설·링크·전화번호가 있으면 공개할 수 없고, 신고가 3건 쌓이면 자동으로 숨겨져요.'
       : '🔒 공개는 파티에 접속했을 때만 쓸 수 있어요.';
   }
   function syncPublicBox(){
@@ -714,11 +749,71 @@
   function loadPublic(){
     pubState = 'loading'; renderPublic();
     var ctl = new AbortController(), timer = setTimeout(function(){ ctl.abort(); }, 15000);
-    return fetch(SB_URL+'/rest/v1/public_reviews?select=store_name,menus,shared_at&order=shared_at.desc&limit=100', {headers:{apikey:SB_KEY}, signal:ctl.signal})
+    return fetch(SB_URL+'/rest/v1/public_reviews?select=pub_id,store_name,menus,shared_at&order=shared_at.desc&limit=200', {headers:{apikey:SB_KEY}, signal:ctl.signal})
       .then(function(r){ if(!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function(rows){ pubRows = Array.isArray(rows) ? rows : []; pubState = 'ok'; })
       .catch(function(e){ pubState = (e && e.message==='404') ? 'prep' : 'err'; })
-      .then(function(){ clearTimeout(timer); renderPublic(); });
+      .then(function(){ clearTimeout(timer); buildPub(); renderPublic(); if(pubState==='ok') onSearch(); });
+  }
+  /* 공개 기록 정리: 올바른 행만, 내가 숨긴(신고한) 것은 빼고, 내·파티 기록과 같은 건 '내 기록'으로 표시 */
+  var HIDE_KEY = 'reorder-quest-hidepub', PUBG = {}, PUBLIST = [];
+  function loadHidden(){ try{ var a = JSON.parse(localStorage.getItem(HIDE_KEY)||'[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function pubSig(name, menus){
+    return norm(name).slice(0,60)+'|'+menus.filter(function(m){ return m && typeof m.m==='string' && m.m && +m.t>=1 && +m.t<=5; }).slice(0,30)
+      .map(function(m){ return norm(m.m.slice(0,60))+'~'+Math.round(+m.t)+'~'+norm(String(m.c||'').slice(0,300)); }).join('|');
+  }
+  function buildPub(){
+    var hid = loadHidden(), mine = {};
+    stored.forEach(function(r){ if(r.public) mine[pubSig(r.name, r.menus)] = 1; });
+    friendRows.forEach(function(fr){ if(fr.rec && fr.rec.public) mine[pubSig(fr.rec.name, fr.rec.menus)] = 1; });
+    PUBG = {}; PUBLIST = [];
+    pubRows.forEach(function(r){
+      if(!r || typeof r.store_name!=='string' || !r.store_name.trim() || !Array.isArray(r.menus)) return;
+      if(r.pub_id && hid.indexOf(r.pub_id)>-1) return;
+      var ms = r.menus.filter(function(m){ return m && typeof m.m==='string' && m.m && +m.t>=1 && +m.t<=5; })
+                      .map(function(m){ return {m:m.m, t:Math.round(+m.t), c:typeof m.c==='string' ? m.c.trim() : ''}; });
+      if(!ms.length) return;
+      var row = {id:r.pub_id||'', name:r.store_name.trim(), menus:ms, own:!!mine[pubSig(r.store_name, ms)],
+                 avg:ms.reduce(function(a,x){ return a+x.t; },0)/ms.length};
+      PUBLIST.push(row);
+      if(!row.own){ var k = norm(row.name); (PUBG[k] = PUBG[k] || {name:row.name, rows:[]}).rows.push(row); }
+    });
+  }
+  function pubMatch(q){
+    q = norm(q); if(!q) return null;
+    var keys = Object.keys(PUBG).filter(function(k){ return k.indexOf(q)>-1; });
+    if(!keys.length) return null;
+    keys.sort(function(a,b){ return (a===q ? -1 : 0) - (b===q ? -1 : 0) || a.length-b.length; });
+    var g = PUBG[keys[0]], menus = [];
+    g.rows.forEach(function(r){ r.menus.forEach(function(x){ menus.push({m:x.m, t:x.t, c:x.c}); }); });
+    return {name:g.name, who:'', menus:menus, dates:[], agos:[], friends:[], sample:false, pubOnly:true, pubRows:g.rows, savedAt:0,
+            taste:menus.reduce(function(a,x){ return a+x.t; },0)/menus.length};
+  }
+  function pubCard(r, withTitle){
+    var card = el('div','pst');
+    if(withTitle){ var h = el('h3',null,r.name+' '); if(r.own) h.appendChild(el('span','tag-s','내·파티 기록')); card.appendChild(h); }
+    r.menus.forEach(function(m){
+      var row = el('div','pm'), f = el('div','pf');
+      f.appendChild(el('span','e',TASTE[m.t][0])); f.appendChild(el('span','s',m.t+'점 · '+TASTE[m.t][1]));
+      var b = el('div'); b.appendChild(el('div','pn',m.m));
+      b.appendChild(el('div', m.c?'pc':'pc none', m.c || '메뉴평 없음'));
+      row.appendChild(f); row.appendChild(b); card.appendChild(row);
+    });
+    if(!r.own && r.id){
+      var act = el('div','pact'), rb = el('button',null,'🚩 신고·숨기기'); rb.type='button';
+      rb.addEventListener('click', function(){ reportPub(r); });
+      act.appendChild(rb); card.appendChild(act);
+    }
+    return card;
+  }
+  function reportPub(r){
+    if(!confirm('“'+r.name+'” 공개 기록을 신고할까요?\n내 화면에서는 바로 숨겨지고, 신고가 3건 쌓이면 모두에게 숨겨져요.')) return;
+    var hid = loadHidden(); if(hid.indexOf(r.id)<0){ hid.push(r.id); try{ localStorage.setItem(HIDE_KEY, JSON.stringify(hid.slice(-300))); }catch(e){} }
+    fetch(SB_URL+'/rest/v1/public_reports', {method:'POST', headers:{apikey:SB_KEY, 'Content-Type':'application/json', Prefer:'return=minimal'},
+          body:JSON.stringify({pub_id:r.id, reason:''})})
+      .then(function(res){ showToast(res.ok ? '🚩 신고했어요. 이 기록은 숨겼어요' : '🚩 이 기록을 숨겼어요 (신고 전송은 실패)'); })
+      .catch(function(){ showToast('🚩 이 기록을 숨겼어요 (신고 전송은 실패)'); });
+    buildPub(); renderPublic(); onSearch();
   }
   function renderPublic(){
     var box = $('pub-list'); box.textContent = '';
@@ -729,23 +824,65 @@
       var rb = el('button','add','🔄 다시 시도'); rb.type='button'; rb.addEventListener('click', loadPublic); box.appendChild(rb); return;
     }
     var q = norm($('pub-q').value), shown = 0;
-    pubRows.forEach(function(r){
-      if(!r || typeof r.store_name!=='string' || !Array.isArray(r.menus)) return;
-      if(q && norm(r.store_name).indexOf(q)<0) return;
-      var ms = r.menus.filter(function(m){ return m && typeof m.m==='string' && m.m && +m.t>=1 && +m.t<=5; });
-      if(!ms.length) return;
-      var card = el('div','pst'); card.appendChild(el('h3',null,r.store_name));
-      ms.forEach(function(m){
-        var t = Math.round(+m.t), row = el('div','pm'), f = el('div','pf');
-        f.appendChild(el('span','e',TASTE[t][0])); f.appendChild(el('span','s',t+'점 · '+TASTE[t][1]));
-        var b = el('div'); b.appendChild(el('div','pn',m.m));
-        var c = typeof m.c==='string' ? m.c.trim() : '';
-        b.appendChild(el('div', c?'pc':'pc none', c || '메뉴평 없음'));
-        row.appendChild(f); row.appendChild(b); card.appendChild(row);
-      });
-      box.appendChild(card); shown++;
+    PUBLIST.forEach(function(r){
+      if(q && norm(r.name).indexOf(q)<0) return;
+      box.appendChild(pubCard(r, true)); shown++;
     });
     if(!shown) box.appendChild(el('p','note', q ? '검색 결과가 없어요.' : '아직 공개된 기록이 없어요.'));
+  }
+
+  /* 결과 공유: 휴대폰 공유창, 안 되면 복사 */
+  function shareVerdict(s){
+    var rk = risk(s.taste), lv = LEVELS[rk];
+    var text = '“'+s.name+'” 재주문 위험도 LV.'+rk+' · '+lv.lv+' (맛 '+s.taste.toFixed(1)+'/5, 메뉴 평가 '+s.menus.length+'개)';
+    var url = location.origin && location.origin.indexOf('http')===0 ? location.origin+'/' : 'https://bulpyeon-eight.vercel.app/';
+    if(navigator.share){
+      navigator.share({title:'REORDER QUEST', text:text, url:url}).catch(function(e){ if(!e || e.name!=='AbortError') copyText(text+'\n'+url); });
+    } else copyText(text+'\n'+url);
+  }
+  function copyText(t){
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); var okc = false; try{ okc = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      showToast(okc ? '📋 복사했어요. 카톡에 붙여 넣으세요' : '공유를 지원하지 않는 브라우저예요');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ showToast('📋 복사했어요. 카톡에 붙여 넣으세요'); }, fallback);
+    else fallback();
+  }
+
+  /* 빠른 기록: 가게 이름 + 점수 하나 → '가게 전체' 한 줄 */
+  var QM = '가게 전체';
+  [5,4,3,2,1].forEach(function(t){
+    var b = el('button'); b.type='button'; b.setAttribute('aria-label', t+'점 '+TASTE[t][1]);
+    b.appendChild(document.createTextNode(TASTE[t][0])); b.appendChild(el('small',null,TASTE[t][1]));
+    b.addEventListener('click', function(){ quickSave(t); });
+    $('qk-faces').appendChild(b);
+  });
+  function quickSave(t){
+    var name = $('qk-name').value.trim();
+    if(!name){ showToast('가게 이름을 먼저 적어 주세요'); $('qk-name').focus(); return; }
+    if(editing) cancelEdit();
+    var date = todayIso(), rec = findStored(name), o = {m:QM, t:t, c:'', d:date};
+    if(rec){
+      if(rec.dates.indexOf(date)<0) rec.dates.push(date);
+      var hit = false;
+      rec.menus.forEach(function(om,i){ if(norm(om.m)===norm(QM)){ if(om.t!==t) o.pt = om.t; rec.menus[i] = o; hit = true; } });
+      if(!hit) rec.menus.push(o);
+      rec.savedAt = Date.now();
+    } else {
+      rec = {name:name, who:'', dates:[date], menus:[o], savedAt:Date.now()};
+      stored.push(rec);
+    }
+    var first = stored.length===1;
+    if(!persist()){ showToast('세이브 실패! 브라우저 저장 공간을 확인해 주세요'); return; }
+    var pr = remoteSave([rec]); if(rec.public && party) pr.then(loadPublic);
+    try{ if(first && !localStorage.getItem(SAMPLE_KEY)) setSamples(false, false); }catch(err){}
+    refresh(); $('q').value=''; current=null;
+    var saved=null; ALL.forEach(function(x){ if(!x.sample && norm(x.name)===norm(rec.name)) saved=x; });
+    renderVerdict(saved || ALL[0]); $('qk-name').value='';
+    window.scrollTo({top:0,behavior:'smooth'});
+    showToast('⚡ 빠른 기록 완료! '+TASTE[t][0]+' '+t+'점');
   }
   $('pub-q').addEventListener('input', renderPublic);
 
@@ -903,6 +1040,9 @@
     if(!menus){ showToast('메뉴 이름과 맛 점수를 둘 다 골라 주세요'); return; }
     if(!menus.length){ showToast('먹은 메뉴를 하나 이상 적어 주세요'); return; }
     var who=$('f-who').value.trim(), rec;
+    if(party && $('f-public').checked && badText(name+' '+menus.map(function(x){ return x.m+' '+x.c; }).join(' '))){
+      showToast('🚫 욕설·링크·전화번호가 있어 공개할 수 없어요. 고치거나 공개를 꺼 주세요'); return;
+    }
 
     if(editing){
       rec = findStored(editing);
@@ -1121,34 +1261,19 @@
   setSamples(showSamples, false);
   renderParty(); renderTrash();
   refresh(); resetForm(); showCurrent(); loadPublic();
+
+  /* 홈 화면에 추가 */
+  (function(){
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    if(standalone) return;
+    var deferred = null, box = $('install-box');
+    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; box.hidden = false; $('install-btn').hidden = false; $('install-note').hidden = true; });
+    $('install-btn').addEventListener('click', function(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; box.hidden = true; }); });
+    window.addEventListener('appinstalled', function(){ box.hidden = true; showToast('📲 홈 화면에 추가했어요'); });
+    if(/iphone|ipad|ipod/i.test(navigator.userAgent||'')){ box.hidden = false; $('install-note').hidden = false; }
+  })();
   if(party) pull(false);
   if(inviteRoom){ $('party').scrollIntoView(); $('p-nick').focus({preventScroll:true}); }
-})();
-</script>
-
-<script>
-(function(){
-  var BASE="https://iahddmankmsgablwagmm.supabase.co", KEY="sb_publishable_Tb1G4FBiLT0KwbrEfJ4qXw_ZwtvY_wi";
-  var cf=document.getElementById("contact-fold");
-  function openContact(){ if(location.hash==="#contact" && cf) cf.open=true; }
-  openContact(); window.addEventListener("hashchange",openContact);
-  var f=document.getElementById("contactForm"), btn=document.getElementById("contact-send"), st=document.getElementById("contact-status");
-  function show(t,k){st.textContent=t;st.className="note"+(k?" "+k:"");}
-  f.addEventListener("submit",async function(e){
-    e.preventDefault();
-    if(f.website.value){show("문의가 접수됐어요. 고마워요!","ok");f.reset();return;}
-    var name=f.name.value.trim(), email=f.email.value.trim(), message=f.message.value.trim();
-    if(!name) return show("이름을 입력해주세요.","err");
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show("이메일 주소를 확인해주세요.","err");
-    if(!message) return show("문의 내용을 입력해주세요.","err");
-    btn.disabled=true; show("보내는 중…");
-    try{
-      var res=await fetch(BASE+"/rest/v1/contact_messages",{method:"POST",headers:{"apikey":KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({name:name,email:email,message:message})});
-      if(!res.ok) throw new Error("HTTP "+res.status);
-      f.reset(); show("문의가 접수됐어요. 고마워요!","ok");
-    }catch(err){ show("전송에 실패했어요. 잠시 후 다시 시도해주세요.","err"); }
-    finally{ btn.disabled=false; }
-  });
 })();
 </script>
 
@@ -1191,9 +1316,17 @@
   function locate(){
     return new Promise(function(resolve, reject){
       navigator.geolocation.getCurrentPosition(function(p){
-        resolve({name:'📍 내 위치', lat:Math.round(p.coords.latitude*100)/100, lon:Math.round(p.coords.longitude*100)/100});
+        var la = p.coords.latitude, lo = p.coords.longitude, best = null, bd = Infinity;
+        CITIES.forEach(function(c){ var d = km(la, lo, c.lat, c.lon); if(d < bd){ bd = d; best = c; } });
+        var label = '📍 내 위치' + (best ? (bd <= 40 ? ' (' + best.name + ' 근처)' : ' (' + best.name + '에서 약 ' + Math.round(bd) + 'km)') : '');
+        resolve({name:label, lat:Math.round(la*100)/100, lon:Math.round(lo*100)/100});
       }, reject, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
     });
+  }
+  function km(a1, o1, a2, o2){
+    var R = 6371, r = Math.PI/180, da = (a2-a1)*r, dl = (o2-o1)*r;
+    var h = Math.sin(da/2)*Math.sin(da/2) + Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dl/2)*Math.sin(dl/2);
+    return 2*R*Math.asin(Math.min(1, Math.sqrt(h)));
   }
   function geoReason(e){
     if(e && e.code === 1) return '위치 권한이 꺼져 있어요';
