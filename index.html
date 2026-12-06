@@ -170,6 +170,13 @@
   .pm .pc.none{color:var(--muted)}
   .pausebox{border:3px solid var(--yellow); background:#2a2260; padding:10px 12px; margin:0 0 14px; font-size:13.5px; line-height:1.5}
   .pausebox b{color:var(--yellow)}
+  .pm-back{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.78); display:flex; align-items:center; justify-content:center; padding:20px}
+  .pm-back[hidden]{display:none}
+  .pm-box{width:100%; max-width:360px; border:4px solid var(--yellow); background:var(--panel); box-shadow:6px 6px 0 #000; padding:20px 18px 16px; text-align:center}
+  .pm-box h2{font-family:var(--px); font-size:17px; margin:0 0 12px; color:var(--yellow)}
+  .pm-box p{margin:0 0 8px; font-size:14.5px; line-height:1.6; word-break:keep-all}
+  .pm-box p.sm{font-size:12.5px; color:var(--muted)}
+  .pm-box .save{margin-top:14px; width:100%}
   .save:disabled{opacity:.5; cursor:not-allowed}
   .trust{font-size:13px; margin-top:6px; color:var(--muted)}
   .trust b{color:var(--yellow); font-weight:700}
@@ -266,7 +273,17 @@
     </div>
   </header>
 
-  <div class="pausebox" id="pause-banner" hidden role="status">⏸️ <b>파티·공개 기능은 잠시 쉬어요.</b> 혼자 쓰기(이 폰에 저장)와 날씨는 그대로 쓸 수 있어요. 쉬는 동안 남긴 기록은 이 폰에 보관돼요.</div>
+  <div class="pm-back" id="pause-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="pm-box">
+      <h2 id="pm-title">⏸️ 잠시 쉬어요</h2>
+      <p><b>운영자의 사정으로 인하여</b> 파티·공개 기능을 잠시 쉬어요.</p>
+      <p>혼자 쓰기(이 폰에 저장)와 날씨는 그대로 쓸 수 있어요. 쉬는 동안 남긴 기록은 이 폰에 보관돼요.</p>
+      <p class="sm">불편을 드려 죄송해요. 다시 열리면 바로 쓸 수 있어요.</p>
+      <button type="button" class="save" id="pm-ok">확인</button>
+    </div>
+  </div>
+
+  <div class="pausebox" id="pause-banner" hidden role="status">⏸️ <b>운영자의 사정으로 인하여 파티·공개 기능은 잠시 쉬어요.</b> 혼자 쓰기(이 폰에 저장)와 날씨는 그대로 쓸 수 있어요. 쉬는 동안 남긴 기록은 이 폰에 보관돼요.</div>
 
   <div id="party-nudge" hidden>
     <p>👥 지인과 함께 보기</p>
@@ -1276,6 +1293,20 @@
   setSamples(showSamples, false);
   renderParty(); renderTrash();
   refresh(); resetForm(); showCurrent(); loadPublic();
+
+  /* 서버 일시 중단 안내 팝업: 탭을 열 때마다 한 번, 확인·바깥 클릭·Esc로 닫혀요 */
+  (function(){
+    if(!SERVER_PAUSED) return;
+    var m = $('pause-modal'), seen = false;
+    try{ seen = sessionStorage.getItem('reorder-quest-pause-seen')==='1'; }catch(e){}
+    function close(){ m.hidden = true; try{ sessionStorage.setItem('reorder-quest-pause-seen','1'); }catch(e){} document.removeEventListener('keydown', onKey); if(prev && prev.focus) try{ prev.focus(); }catch(e){} }
+    function onKey(e){ if(e.key==='Escape') close(); }
+    var prev = null;
+    $('pm-ok').addEventListener('click', close);
+    m.addEventListener('click', function(e){ if(e.target===m) close(); });
+    if(seen) return;
+    prev = document.activeElement; m.hidden = false; document.addEventListener('keydown', onKey); $('pm-ok').focus();
+  })();
 
   /* 홈 화면에 추가 */
   (function(){
