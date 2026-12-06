@@ -1,0 +1,22 @@
+# Supabase 무료 플랜 자동 정지 방지: 3일마다 공개 기록 표를 한 번 조회해요.
+# 조회에 실패하면(프로젝트가 정지됐거나 주소·키가 바뀌었으면) 이 작업이 실패로 표시되고 GitHub이 메일로 알려줘요.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 0 */3 * *"   # 3일마다, 한국시간 오전 9시 17분 무렵
+  workflow_dispatch:          # Actions 탭에서 직접 실행해 볼 수도 있어요
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query public_reviews
+        run: |
+          code=$(curl -sS -o /tmp/out.json -w "%{http_code}" --max-time 30 \
+            -H "apikey: sb_publishable_Tb1G4FBiLT0KwbrEfJ4qXw_ZwtvY_wi" \
+            "https://iahddmankmsgablwagmm.supabase.co/rest/v1/public_reviews?select=pub_id&limit=1")
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then cat /tmp/out.json; exit 1; fi
