@@ -168,6 +168,9 @@
   .pm .pn{font-family:var(--px); font-size:13.5px; font-weight:700; word-break:break-word}
   .pm .pc{font-size:14px; color:#E6E3FF; margin-top:1px; white-space:pre-wrap; word-break:break-word}
   .pm .pc.none{color:var(--muted)}
+  .pausebox{border:3px solid var(--yellow); background:#2a2260; padding:10px 12px; margin:0 0 14px; font-size:13.5px; line-height:1.5}
+  .pausebox b{color:var(--yellow)}
+  .save:disabled{opacity:.5; cursor:not-allowed}
   .trust{font-size:13px; margin-top:6px; color:var(--muted)}
   .trust b{color:var(--yellow); font-weight:700}
   .trust.low b{color:var(--red)}
@@ -263,6 +266,8 @@
     </div>
   </header>
 
+  <div class="pausebox" id="pause-banner" hidden role="status">⏸️ <b>파티·공개 기능은 잠시 쉬어요.</b> 혼자 쓰기(이 폰에 저장)와 날씨는 그대로 쓸 수 있어요. 쉬는 동안 남긴 기록은 이 폰에 보관돼요.</div>
+
   <div id="party-nudge" hidden>
     <p>👥 지인과 함께 보기</p>
     <button type="button" id="nudge-join">파티 접속</button>
@@ -324,6 +329,7 @@
   <section id="party">
     <h2>👥 파티 (지인과 공유)</h2>
     <div id="party-off">
+      <p class="note pause-only" style="margin:0 0 8px; color:var(--yellow)" hidden>⏸️ 파티는 잠시 쉬는 중이라 접속할 수 없어요.</p>
       <p class="note" style="margin:0 0 4px">같은 방 비밀번호를 쓰는 지인끼리 기록을 함께 봐요. 비밀번호를 다르게 치면 다른 방이 만들어지니 똑같이 입력해 주세요.</p>
       <p class="note" style="margin:0 0 4px; color:var(--yellow)">⚠️ 같은 방 사람은 서로의 기록을 고치거나 지울 수 있고, 닉네임은 본인 확인이 아니에요. 믿는 사람끼리만 쓰세요.</p>
       <p class="note" id="p-invite-note" style="margin:0 0 4px" hidden>🎉 초대 링크로 들어왔어요. 닉네임만 정하면 바로 접속돼요.</p>
@@ -402,6 +408,8 @@
   };
   var TASTE = {5:['😍','최고'],4:['😋','맛있음'],3:['😐','보통'],2:['😕','별로'],1:['🤮','최악']};
   var KEY = 'reorder-guard-v1', SAMPLE_KEY = 'reorder-guard-samples', PARTY_KEY = 'reorder-quest-party';
+  /* 서버(Supabase) 일시 중단 중이면 true. 다시 켤 때 false로 바꾸고 올리면 파티·공개 기능이 돌아와요 */
+  var SERVER_PAUSED = true;
   var SB_URL = 'https://iahddmankmsgablwagmm.supabase.co';
   var SOLO_KEY = 'reorder-quest-solo', NOTE_KEY = 'reorder-quest-localnote';
   var TRASH_KEY = 'reorder-quest-trash', TRASH_MAX = 5, TRASH_DAYS = 7;
@@ -731,9 +739,10 @@
   var pubKey = null;
   function syncPublicUi(){
     var cb = $('f-public');
-    cb.disabled = !party; $('pub-row').classList.toggle('off', !party);
-    if(!party) cb.checked = false;
-    $('pub-note').textContent = party
+    var can = !!party && !SERVER_PAUSED;
+    cb.disabled = !can; $('pub-row').classList.toggle('off', !can);
+    if(!can) cb.checked = false;
+    $('pub-note').textContent = SERVER_PAUSED ? '⏸️ 공개 저장은 잠시 쉬는 중이에요. 기존 공개 설정은 그대로 두었어요.' : party
       ? '공개로 저장하면 가게·메뉴 이름, 맛 점수, 메뉴평만 누구나 볼 수 있어요. 먹은 날, 같이 먹은 사람, 닉네임은 안 보여요. 끄고 다시 저장하면 공개가 풀려요. 욕설·링크·전화번호가 있으면 공개할 수 없고, 신고가 3건 쌓이면 자동으로 숨겨져요.'
       : '🔒 공개는 파티에 접속했을 때만 쓸 수 있어요.';
   }
@@ -747,6 +756,7 @@
   /* 공개 기록 목록: 로그인·파티 없이 누구나 읽어요 (공개용 키만 사용, 공개로 표시된 행만 서버가 돌려줘요) */
   var pubRows = [], pubState = 'loading';
   function loadPublic(){
+    if(SERVER_PAUSED){ pubState = 'paused'; pubRows = []; buildPub(); renderPublic(); return Promise.resolve(); }
     pubState = 'loading'; renderPublic();
     var ctl = new AbortController(), timer = setTimeout(function(){ ctl.abort(); }, 15000);
     return fetch(SB_URL+'/rest/v1/public_reviews?select=pub_id,store_name,menus,shared_at&order=shared_at.desc&limit=200', {headers:{apikey:SB_KEY}, signal:ctl.signal})
@@ -818,6 +828,7 @@
   function renderPublic(){
     var box = $('pub-list'); box.textContent = '';
     if(pubState==='loading'){ box.appendChild(el('p','note','불러오는 중…')); return; }
+    if(pubState==='paused'){ box.appendChild(el('p','note','⏸️ 공개 기록은 잠시 쉬는 중이에요. 다시 열리면 여기에 나타나요.')); return; }
     if(pubState==='prep'){ box.appendChild(el('p','note','공개 기록은 아직 준비 중이에요.')); return; }
     if(pubState==='err'){
       box.appendChild(el('p','note','공개 기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'));
@@ -1077,8 +1088,8 @@
       }
     }
     var wasPub = !!rec.public;
-    if(party){ if($('f-public').checked) rec.public = true; else delete rec.public; }
-    var pubChanged = !!party && (wasPub || !!rec.public);
+    if(party && !SERVER_PAUSED){ if($('f-public').checked) rec.public = true; else delete rec.public; }
+    var pubChanged = !!party && !SERVER_PAUSED && (wasPub || !!rec.public);
     var first = stored.length===1;
     if(!persist()){ showToast('세이브 실패! 브라우저 저장 공간을 확인해 주세요'); return; }
     var wasEdit = !!editing;
@@ -1089,7 +1100,7 @@
     refresh(); $('q').value=''; current=null;
     var saved=null; ALL.forEach(function(s){ if(!s.sample && norm(s.name)===norm(rec.name)) saved=s; });
     renderVerdict(saved || ALL[0]); resetForm(); window.scrollTo({top:0,behavior:'smooth'});
-    showToast((wasEdit ? '✏️ 수정 완료!' : (first && !showSamples ? '💾 첫 세이브 완료! 예시 가게는 숨겼어요' : '💾 세이브 완료!')) + (party && rec.public ? ' 🌐 공개 중' : ''));
+    showToast((wasEdit ? '✏️ 수정 완료!' : (first && !showSamples ? '💾 첫 세이브 완료! 예시 가게는 숨겼어요' : '💾 세이브 완료!')) + (party && rec.public && !SERVER_PAUSED ? ' 🌐 공개 중' : ''));
     try{
       if(!party && localStorage.getItem(SOLO_KEY)!=='1' && !localStorage.getItem(NOTE_KEY)){
         localStorage.setItem(NOTE_KEY,'1');
@@ -1136,6 +1147,7 @@
     });
   }
   function api(path, opt){
+    if(SERVER_PAUSED) return Promise.reject(new Error('paused'));
     opt = opt || {};
     var h = {apikey:SB_KEY, 'x-room-key':party.room, 'Content-Type':'application/json'};
     if(opt.prefer) h.Prefer = opt.prefer;
@@ -1156,29 +1168,31 @@
     inviteRoom = m[1];
   })();
   function renderParty(){
+    $('pause-banner').hidden = !SERVER_PAUSED; document.querySelectorAll('.pause-only').forEach(function(e){ e.hidden = !SERVER_PAUSED; }); $('p-join').disabled = SERVER_PAUSED;
     $('party-off').hidden = !!party; $('party-on').hidden = !party;
     $('p-room-box').hidden = !!inviteRoom; $('p-invite-note').hidden = !inviteRoom;
     var solo = false; try{ solo = localStorage.getItem(SOLO_KEY)==='1'; }catch(e){}
-    $('party-nudge').hidden = !!party || !!inviteRoom || solo;
+    $('party-nudge').hidden = SERVER_PAUSED || !!party || !!inviteRoom || solo;
     $('save-note').textContent = (party ? '기록은 이 폰과 파티에 저장돼요. ' : '기록은 이 폰(브라우저)에 저장돼요. ') + '같은 가게를 다시 세이브하면 먹은날이 쌓이고, 같은 메뉴는 새 평가로 바뀌어요. 띄어쓰기가 달라도 같은 가게로 묶어요.';
-    if(party) setStatus('🟢 '+party.nick+' 님으로 접속 중');
+    if(party) setStatus(SERVER_PAUSED ? '⏸️ 파티는 잠시 쉬는 중이에요. 기록은 이 폰에 저장돼요' : '🟢 '+party.nick+' 님으로 접속 중');
     syncPublicUi();
   }
   function remoteSave(recs){
-    if(!party || !recs.length) return Promise.resolve();
+    if(SERVER_PAUSED || !party || !recs.length) return Promise.resolve();
     var rows = recs.map(function(r){ return {room_key:party.room, author:party.nick, store_norm:norm(r.name), record:r, updated_at:new Date(r.savedAt||Date.now()).toISOString()}; });
     return api('reorder_records?on_conflict=room_key,author,store_norm', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:JSON.stringify(rows)})
       .catch(function(){ showToast('⚠️ 파티 저장 실패 — 이 폰에는 저장됐어요'); setStatus('🔴 파티에 올리지 못한 기록이 있어요. 아래 “백업 / 복원”으로 파일을 받아 두세요.'); });
   }
   /* 삭제는 행을 지우지 않고 '삭제 표시'로 덮어써서, 다른 기기가 옛 기록을 다시 올리지 못하게 함 */
   function remoteDelete(name){
-    if(!party) return Promise.resolve();
+    if(SERVER_PAUSED || !party) return Promise.resolve();
     var now = Date.now();
     var rows = [{room_key:party.room, author:party.nick, store_norm:norm(name), record:{deleted:true, name:name, savedAt:now}, updated_at:new Date(now).toISOString()}];
     return api('reorder_records?on_conflict=room_key,author,store_norm', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:JSON.stringify(rows)})
       .catch(function(){ showToast('⚠️ 파티에서 삭제하지 못했어요'); });
   }
   function pull(announce){
+    if(SERVER_PAUSED){ if(announce) showToast('⏸️ 파티는 잠시 쉬는 중이에요'); return Promise.resolve(); }
     if(!party) return Promise.resolve();
     setStatus('🔄 동기화 중…');
     return api('reorder_records?select=author,store_norm,record,updated_at&order=updated_at.desc&limit=1000').then(function(rows){
@@ -1217,6 +1231,7 @@
     });
   }
   $('p-join').addEventListener('click',function(){
+    if(SERVER_PAUSED){ showToast('⏸️ 파티는 잠시 쉬는 중이에요'); return; }
     var room = $('p-room').value, nick = $('p-nick').value.trim();
     if(!inviteRoom && room.length < 8){ showToast('방 비밀번호는 8자 이상이어야 해요'); return; }
     if(!nick){ showToast('닉네임을 적어 주세요'); return; }
